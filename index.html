@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Area & Volume Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url('bg.jpeg'); /* Gambar kedua sebagai background */
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .logo {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 100px;
+      z-index: 999;
+    }
+
+    .container {
+      background-color: rgba(255, 255, 255, 0.9);
+      max-width: 500px;
+      margin: 100px auto;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 0;
+    }
+
+    label, select, input {
+      display: block;
+      margin: 10px 0;
+      width: 100%;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Gambar pertama sebagai logo -->
+  <img src="https://4.bp.blogspot.com/-hAb9KGvzIxI/W3zqntMJwfI/AAAAAAAAEV8/OpRfu6UrXjEQWxLDabsa3XZeJHxVhPoEACLcBGAs/s1600/LOGO+PU.jpg" alt="Logo" class="logo">
+
+  <div class="container">
+    <h2>Area & Volume Calculator</h2>
+
+    <label for="shape">Select Shape:</label>
+    <select id="shape">
+      <option value="circle">Circle</option>
+      <option value="square">Square</option>
+      <option value="rectangle">Rectangle</option>
+      <option value="triangle">Triangle</option>
+      <option value="cylinder">Cylinder</option>
+    </select>
+
+    <label for="unit">Unit:</label>
+    <select id="unit">
+      <option value="mm">mm</option>
+      <option value="cm">cm</option>
+      <option value="m">m</option>
+    </select>
+
+    <div id="inputs"></div>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const inputsDiv = document.getElementById('inputs');
+    const shapeSelect = document.getElementById('shape');
+
+    shapeSelect.addEventListener('change', updateInputs);
+    updateInputs();
+
+    function updateInputs() {
+      const shape = shapeSelect.value;
+      let html = '';
+
+      switch (shape) {
+        case 'circle':
+          html = '<label>Radius:</label><input type="number" id="r">';
+          break;
+        case 'square':
+          html = '<label>Side:</label><input type="number" id="s">';
+          break;
+        case 'rectangle':
+          html = '<label>Length:</label><input type="number" id="p"><label>Width:</label><input type="number" id="l">';
+          break;
+        case 'triangle':
+          html = '<label>Base:</label><input type="number" id="a"><label>Height:</label><input type="number" id="t">';
+          break;
+        case 'cylinder':
+          html = '<label>Radius:</label><input type="number" id="r"><label>Height:</label><input type="number" id="t">';
+          break;
+      }
+
+      inputsDiv.innerHTML = html;
+    }
+
+    function calculate() {
+      const shape = shapeSelect.value;
+      const unit = document.getElementById('unit').value;
+      let result = '';
+
+      switch (shape) {
+        case 'circle':
+          const r = parseFloat(document.getElementById('r').value);
+          if (isNaN(r) || r <= 0) return showError();
+          const areaCircle = Math.PI * r * r;
+          result = `Circle Area: ${areaCircle.toFixed(2)} ${unit}²`;
+          break;
+        case 'square':
+          const s = parseFloat(document.getElementById('s').value);
+          if (isNaN(s) || s <= 0) return showError();
+          const areaSquare = s * s;
+          result = `Square Area: ${areaSquare.toFixed(2)} ${unit}²`;
+          break;
+        case 'rectangle':
+          const p = parseFloat(document.getElementById('p').value);
+          const l = parseFloat(document.getElementById('l').value);
+          if (isNaN(p) || isNaN(l) || p <= 0 || l <= 0) return showError();
+          const areaRect = p * l;
+          result = `Rectangle Area: ${areaRect.toFixed(2)} ${unit}²`;
+          break;
+        case 'triangle':
+          const a = parseFloat(document.getElementById('a').value);
+          const t = parseFloat(document.getElementById('t').value);
+          if (isNaN(a) || isNaN(t) || a <= 0 || t <= 0) return showError();
+          const areaTri = 0.5 * a * t;
+          result = `Triangle Area: ${areaTri.toFixed(2)} ${unit}²`;
+          break;
+        case 'cylinder':
+          const rCyl = parseFloat(document.getElementById('r').value);
+          const tCyl = parseFloat(document.getElementById('t').value);
+          if (isNaN(rCyl) || isNaN(tCyl) || rCyl <= 0 || tCyl <= 0) return showError();
+          const volumeCyl = Math.PI * rCyl * rCyl * tCyl;
+          result = `Cylinder Volume: ${volumeCyl.toFixed(2)} ${unit}³`;
+          break;
+      }
+
+      document.getElementById('result').innerText = result;
+    }
+
+    function showError() {
+      document.getElementById('result').innerText = 'Please enter valid positive numbers.';
+    }
+  </script>
+</body>
+</html>
